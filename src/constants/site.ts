@@ -26,24 +26,28 @@ export const NAV_LINKS = [
 
 export const FEATURED_SERVICES = [
   {
+    id: "featured-home-cleaning",
     title: "Home Cleaning",
     description: "Deep cleaning by verified professionals, done right the first time.",
     image: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?q=80&w=1200&auto=format&fit=crop",
     price: "From ₹499",
   },
   {
+    id: "featured-electrical-repair",
     title: "Electrical Repair",
     description: "Licensed electricians for wiring, fixtures, and emergency fixes.",
     image: "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?q=80&w=1200&auto=format&fit=crop",
     price: "From ₹299",
   },
   {
+    id: "featured-salon-at-home",
     title: "Salon at Home",
     description: "Certified stylists bring the salon experience to your doorstep.",
     image: "https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?q=80&w=1200&auto=format&fit=crop",
     price: "From ₹399",
   },
   {
+    id: "featured-appliance-repair",
     title: "Appliance Repair",
     description: "Fast, reliable repair for AC, fridge, washing machine, and more.",
     image: "https://images.unsplash.com/photo-1621905252507-b35492cc74b4?q=80&w=1200&auto=format&fit=crop",
