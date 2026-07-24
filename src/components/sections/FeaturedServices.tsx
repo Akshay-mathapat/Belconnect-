@@ -24,7 +24,21 @@ import { FEATURED_SERVICES } from "@/constants/site";
 // move any of these into constants/site.ts once real listings exist.
 // ---------------------------------------------------------------------------
 
-const EXTRA_SERVICES = [
+type Service = {
+  id: string;
+  title: string;
+  description: string;
+  image: string;
+  price: string;
+  category?: string;
+  rating?: number;
+  reviewCount?: number;
+  distanceKm?: number;
+  availableNow?: boolean;
+  verified?: boolean;
+};
+
+const EXTRA_SERVICES: Service[] = [
   {
     id: "plumbing",
     title: "Plumbing Repairs",
@@ -633,7 +647,7 @@ function BusinessCard({ business, index }: { business: any; index: number }) {
 }
 
 export function FeaturedServices() {
-  const allServices = useMemo(() => [...FEATURED_SERVICES, ...EXTRA_SERVICES], []);
+  const allServices = useMemo<Service[]>(() => [...FEATURED_SERVICES, ...EXTRA_SERVICES], []);
   const [savedIds, setSavedIds] = useState<Set<string>>(new Set());
 
   const toggleSaved = (id: string) => {
