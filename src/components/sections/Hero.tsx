@@ -1,403 +1,173 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowLeft, ArrowRight, Briefcase, Building2, Star } from "lucide-react";
-import { VerifiedMark } from "@/components/ui/VerifiedMark";
-import { TRUST_METRICS } from "@/constants/site";
+import { motion } from "framer-motion";
+import {
+  Sparkles,
+  Scissors,
+  UserRound,
+  SprayCan,
+  Layers,
+  PaintRoller,
+  Wind,
+  Wrench,
+} from "lucide-react";
 
-const EASE = [0.16, 1, 0.3, 1] as const;
-const SLIDE_MS = 5000;
-
-// ---------------------------------------------------------------------------
-// SLIDES — each slide is one of three variants:
-//   "service"  → consumer-facing service categories, shows a star rating
-//   "jobs"     → job seeker persona, shows an openings stat + briefcase icon
-//   "business" → business/advertiser persona, shows a listings stat + building icon
-// The bottom-left badge on the image renders differently per variant, but
-// everything else (headline, caption, CTA, progress rail) is shared.
-// ---------------------------------------------------------------------------
-
-const SLIDES = [
-  {
-    id: "electrical",
-    variant: "service" as const,
-    image:
-      "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?q=80&w=1600&auto=format&fit=crop",
-    alt: "Electrician working with precision in dim light",
-    eyebrow: "Electrical",
-    headline: ["Wired,", "worry-free."],
-    caption:
-      "Licensed electricians dispatched in minutes — wiring, panels, and emergency call-outs handled without the guesswork.",
-    cta: "Find an electrician",
-    rating: "4.9",
-  },
-  {
-    id: "cleaning",
-    variant: "service" as const,
-    image:
-      "https://images.unsplash.com/photo-1581578731548-c64695cc6952?q=80&w=1600&auto=format&fit=crop",
-    alt: "Professional cleaning a bright modern home",
-    eyebrow: "Home Cleaning",
-    headline: ["Spotless,", "on schedule."],
-    caption:
-      "Deep cleaning done right the first time, with recurring plans that fit your week instead of fighting it.",
-    cta: "Book a cleaner",
-    rating: "4.8",
-  },
-  {
-    id: "salon",
-    variant: "service" as const,
-    image:
-      "https://images.unsplash.com/photo-1560066984-138dadb4c035?q=80&w=1600&auto=format&fit=crop",
-    alt: "Salon treatment delivered at home",
-    eyebrow: "Salon at Home",
-    headline: ["Trust,", "found."],
-    caption:
-      "Premium salon care brought to your door, from certified stylists who bring the studio with them.",
-    cta: "Browse stylists",
-    rating: "4.9",
-  },
-  {
-    id: "job-seekers",
-    variant: "jobs" as const,
-    image:
-      "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=1600&auto=format&fit=crop",
-    alt: "Job seeker reviewing openings on a laptop",
-    eyebrow: "For Job Seekers",
-    headline: ["Work,", "found nearby."],
-    caption:
-      "Search local openings, apply in a few taps, and track every application from one place — no more scattered listings.",
-    cta: "Browse jobs",
-    stat: { value: "500+", label: "Open roles" },
-  },
-  {
-    id: "tutoring",
-    variant: "service" as const,
-    image:
-      "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1600&auto=format&fit=crop",
-    alt: "Tutor teaching a student",
-    eyebrow: "Tutoring",
-    headline: ["Taught,", "your way."],
-    caption:
-      "Expert tutors matched to your goals, subject, and pace — not a generic curriculum.",
-    cta: "Match a tutor",
-    rating: "4.9",
-  },
-  {
-    id: "ac-repair",
-    variant: "service" as const,
-    image:
-      "https://images.unsplash.com/photo-1621905251918-48416bd8575a?q=80&w=1600&auto=format&fit=crop",
-    alt: "Technician servicing an air conditioning unit",
-    eyebrow: "AC Repair",
-    headline: ["Cool,", "reliably."],
-    caption:
-      "Certified AC technicians for servicing, gas refill, and installation — same-day slots when the heat won't wait.",
-    cta: "Book AC service",
-    rating: "4.8",
-  },
-  {
-    id: "business-profiles",
-    variant: "business" as const,
-    image:
-      "https://images.unsplash.com/photo-1556740758-90de374c12ad?q=80&w=1600&auto=format&fit=crop",
-    alt: "Local shop owner setting up their storefront",
-    eyebrow: "For Businesses",
-    headline: ["Grow,", "close to home."],
-    caption:
-      "Create a verified profile, list your services or openings, and get discovered by customers already searching nearby.",
-    cta: "List your business",
-    stat: { value: "2.4K+", label: "Local businesses" },
-  },
-  {
-    id: "electronics-repair",
-    variant: "service" as const,
-    image:
-      "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?q=80&w=1600&auto=format&fit=crop",
-    alt: "Technician repairing a circuit board",
-    eyebrow: "TV & Electronics",
-    headline: ["Fixed,", "fast."],
-    caption:
-      "TVs, home theatres, and appliances repaired by technicians who diagnose it right the first time.",
-    cta: "Repair my TV",
-    rating: "4.7",
-  },
-  {
-    id: "mobile-repair",
-    variant: "service" as const,
-    image:
-      "https://images.unsplash.com/photo-1746005718007-f7049ff86c6c?q=80&w=1600&auto=format&fit=crop",
-    alt: "Disassembled smartphone laid out for repair",
-    eyebrow: "Mobile Repair",
-    headline: ["Cracked,", "not broken."],
-    caption:
-      "Screen swaps, battery replacements, and diagnostics from technicians who come to you.",
-    cta: "Fix my phone",
-    rating: "4.8",
-  },
+const categories = [
+  { name: "InstaHelp", icon: Sparkles, timing: null },
+  { name: "Women's Salon & Spa", icon: Scissors, timing: "45 mins" },
+  { name: "Men's Salon & Massage", icon: UserRound, timing: "45 mins" },
+  { name: "Cleaning & Pest Control", icon: SprayCan, timing: null },
+  { name: "Wall Panels by Revamp", icon: Layers, timing: null },
+  { name: "Painting & Waterproofing", icon: PaintRoller, timing: null },
+  { name: "AC & Appliance Repair", icon: Wind, timing: "45 mins" },
+  { name: "Electrician, Plumber & Carpenter", icon: Wrench, timing: "29 mins" },
 ];
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 18 },
-  show: { opacity: 1, y: 0 },
-  exit: { opacity: 0, y: -14 },
+// Real home-service photos (Unsplash), cropped tight to each tile's exact size.
+const collage = {
+  topLeft: {
+    src: "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=460&h=440&fit=crop",
+    alt: "Electrician working on a home panel",
+  },
+  topRight: {
+    src: "https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=460&h=260&fit=crop",
+    alt: "Plumber repairing a pipe",
+  },
+  bottomLeft: {
+    src: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=460&h=170&fit=crop",
+    alt: "Professional home cleaner at work",
+  },
+  bottomRight: {
+    src: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=460&h=350&fit=crop",
+    alt: "Painter finishing a wall",
+  },
 };
 
-// Small helper so the left-column trust line and CTA icon can reflect
-// which persona is active (consumer / job seeker / business) without
-// scattering variant checks all over the JSX.
-function personaIcon(variant: "service" | "jobs" | "business") {
-  if (variant === "jobs") return Briefcase;
-  if (variant === "business") return Building2;
-  return null;
-}
-
 export function Hero() {
-  const reduceMotion = useReducedMotion();
-  const sectionRef = useRef<HTMLElement>(null);
-  const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
-
-  const total = SLIDES.length;
-  const slide = SLIDES[active];
-  const PersonaIcon = personaIcon(slide.variant);
-
-  const go = (dir: 1 | -1) =>
-    setActive((p) => (p + dir + total) % total);
-
-  // Autoplay: fires on mount (active=0, paused=false initially) and every
-  // time `active` changes after that, so the loop is already running the
-  // moment the page loads — not waiting for any user interaction.
-  useEffect(() => {
-    if (reduceMotion || paused) return;
-    const t = setTimeout(() => go(1), SLIDE_MS);
-    return () => clearTimeout(t);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [active, paused, reduceMotion]);
-
   return (
-    <section
-      ref={sectionRef}
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onTouchStart={() => setPaused(true)}
-      className="relative w-full overflow-hidden bg-[#F7F5F1]"
-    >
-      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-8 px-4 py-12 min-[420px]:gap-10 min-[420px]:px-5 min-[420px]:py-14 sm:px-8 sm:py-16 md:gap-12 md:px-10 md:py-20 lg:grid-cols-2 lg:gap-16 lg:px-12 lg:py-0 lg:min-h-[100dvh]">
-        {/* LEFT — unchanged */}
-        <div className="order-2 flex min-w-0 flex-col lg:order-1">
-          <motion.div
-            initial={reduceMotion ? undefined : { opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: EASE }}
-            className="mb-5 flex items-center gap-3 sm:mb-7 md:mb-8"
-          >
-            <span className="h-px w-8 bg-[#B98B4E]" />
-            <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#8A8578] sm:text-[11px] sm:tracking-[0.28em]">
-              City Connect
-            </span>
-          </motion.div>
+    <section className="relative bg-white">
+      <div className="max-w-[1320px] mx-auto px-6 sm:px-8 lg:px-12 xl:px-16">
+        <div className="flex flex-col lg:flex-row gap-8 lg:gap-10 py-8 sm:py-10 lg:py-12">
+          {/* ===== Left column ===== */}
+          <div className="w-full lg:w-[46%] flex flex-col items-center lg:items-start">
+            <motion.span
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4 }}
+              className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] text-[#16A34A] mb-3"
+            >
+              Trusted in every neighbourhood
+            </motion.span>
 
-          <AnimatePresence mode="wait">
+            <motion.h1
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.05 }}
+              className="font-serif text-[30px] sm:text-[36px] md:text-[42px] lg:text-[44px] leading-[1.1] font-medium tracking-tight text-[#111111] max-w-[420px] text-center lg:text-left mb-3"
+            >
+              Home services,
+              <br />
+              <span className="italic font-normal">at your doorstep.</span>
+            </motion.h1>
+
+            <motion.p
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+              className="text-[13px] sm:text-sm text-[#555555] max-w-[380px] text-center lg:text-left leading-relaxed mb-6 sm:mb-7"
+            >
+              Vetted professionals for salon, repair, cleaning, and more —
+              booked in seconds, done right the first time.
+            </motion.p>
+
+            {/* Services — minimal, no boxed card */}
             <motion.div
-              key={slide.id}
-              initial={reduceMotion ? undefined : "hidden"}
-              animate="show"
-              exit={reduceMotion ? undefined : "exit"}
-              variants={fadeUp}
-              transition={{ duration: 0.55, ease: EASE }}
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.15 }}
+              className="w-full lg:max-w-[480px]"
             >
-              <p className="mb-2.5 flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-[#B98B4E] sm:mb-3 sm:text-[11px] sm:tracking-[0.22em]">
-                {PersonaIcon && <PersonaIcon className="h-3 w-3 shrink-0" />}
-                {slide.eyebrow}
-              </p>
-
-              <h1 className="break-words font-heading text-[clamp(2.1rem,8vw,4.75rem)] font-bold uppercase leading-[0.96] tracking-[-0.01em] text-[#16140F] sm:leading-[0.94] sm:tracking-[-0.02em] md:text-[clamp(3rem,6.4vw,4.75rem)]">
-                {slide.headline[0]}
-                <br />
-                {slide.headline[1]}
-              </h1>
-
-              <p className="mt-4 max-w-sm text-[14px] leading-[1.65] text-[#6B675F] sm:mt-6 sm:text-[15px] sm:leading-[1.7] md:text-[16px]">
-                {slide.caption}
-              </p>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-4 gap-y-5">
+                {categories.map((cat) => (
+                  <motion.div
+                    key={cat.name}
+                    whileHover={{ scale: 1.03 }}
+                    transition={{ duration: 0.2, ease: "easeOut" }}
+                    className="flex flex-col items-center text-center cursor-pointer group"
+                  >
+                    <div className="relative w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#FAFAFA] border border-[#F0F0F0] flex items-center justify-center mb-2 transition-colors group-hover:bg-[#F5F5F5]">
+                      <cat.icon className="w-4 h-4 sm:w-[18px] sm:h-[18px] text-[#2B2B2B]" strokeWidth={1.5} />
+                      {cat.timing && (
+                        <span className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 bg-[#16A34A] text-white text-[7px] sm:text-[8px] font-medium tracking-wide px-1.5 py-0.5 rounded-full whitespace-nowrap">
+                          {cat.timing}
+                        </span>
+                      )}
+                    </div>
+                    <span className="text-[10px] sm:text-[11px] font-medium text-[#2B2B2B] leading-snug tracking-tight">
+                      {cat.name}
+                    </span>
+                  </motion.div>
+                ))}
+              </div>
             </motion.div>
-          </AnimatePresence>
 
-          <div className="mt-7 flex flex-wrap items-center gap-3 sm:mt-9 sm:gap-4 md:mt-10">
-            <button className="group inline-flex shrink-0 items-center gap-2 whitespace-nowrap bg-[#16140F] px-5 py-3.5 text-[11px] font-medium uppercase tracking-[0.12em] text-white transition-transform duration-300 hover:-translate-y-0.5 active:translate-y-0 sm:px-6 sm:py-3.5 sm:text-[12px] sm:tracking-[0.14em] md:px-7 md:py-4">
-              {slide.cta}
-              <ArrowRight className="h-3.5 w-3.5 shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
-            </button>
-
-            <div className="flex min-w-0 items-center gap-1.5 text-[#16140F]">
-              <VerifiedMark className="h-4 w-4 shrink-0 text-[#B98B4E]" />
-              <span className="truncate text-[12px] text-[#6B675F] sm:text-[13px]">
-                {TRUST_METRICS?.[0]
-                  ? `${TRUST_METRICS[0].value}${
-                      "suffix" in TRUST_METRICS[0] ? TRUST_METRICS[0].suffix : ""
-                    } ${TRUST_METRICS[0].label.toLowerCase()}`
-                  : "Verified providers"}
-              </span>
-            </div>
-          </div>
-
-          <div className="mt-10 flex w-full items-center gap-4 sm:mt-14 md:mt-16">
-            <div className="flex shrink-0 items-baseline gap-1 font-heading leading-none text-[#16140F]">
-              <span className="text-[26px] font-bold tabular-nums sm:text-[28px] md:text-[32px] lg:text-[34px]">
-                {String(active + 1).padStart(2, "0")}
-              </span>
-              <span className="text-[12px] leading-none text-[#B3AEA1] sm:text-[13px]">
-                /{String(total).padStart(2, "0")}
-              </span>
-            </div>
-
-            <div className="h-px flex-1 bg-[#E4E0D8]" />
-
-            <div className="flex shrink-0 items-center gap-2">
-              <button
-                onClick={() => go(-1)}
-                aria-label="Previous"
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#E4E0D8] text-[#16140F] transition-colors duration-300 hover:border-[#16140F]"
-              >
-                <ArrowLeft className="h-4 w-4" />
-              </button>
-              <button
-                onClick={() => go(1)}
-                aria-label="Next"
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#E4E0D8] text-[#16140F] transition-colors duration-300 hover:border-[#16140F]"
-              >
-                <ArrowRight className="h-4 w-4" />
-              </button>
-            </div>
-          </div>
-
-          <div
-            role="tablist"
-            aria-label="Slides"
-            className="mt-5 grid gap-2 sm:mt-6"
-            style={{ gridTemplateColumns: `repeat(${total}, minmax(0, 1fr))` }}
-          >
-            {SLIDES.map((s, i) => (
-              <button
-                key={s.id}
-                role="tab"
-                aria-selected={i === active}
-                onClick={() => setActive(i)}
-                aria-label={`Show ${s.eyebrow}`}
-                className="group relative h-1.5 w-full overflow-hidden rounded-full bg-[#E4E0D8]"
-              >
-                <span
-                  className="block h-full bg-[#16140F]"
-                  style={{
-                    width: i < active ? "100%" : i > active ? "0%" : undefined,
-                    animation:
-                      i === active && !reduceMotion
-                        ? `dashFill ${SLIDE_MS}ms linear forwards`
-                        : undefined,
-                    animationPlayState: paused ? "paused" : "running",
-                  }}
-                />
-              </button>
-            ))}
-          </div>
-          <style>{`
-            @keyframes dashFill { from { width: 0% } to { width: 100% } }
-            @keyframes driftLines {
-              from { background-position: 0 0; }
-              to { background-position: 200px 200px; }
-            }
-          `}</style>
-        </div>
-
-        {/* RIGHT — image column, made fully fluid. Every value that used
-            to jump at sm:/lg: breakpoints (background inset, corner clip
-            size, max width) now scales continuously via clamp()/vw so
-            there's no width where it's "between" two tuned states. */}
-        <div className="order-1 flex min-w-0 justify-center px-2 lg:order-2 lg:justify-end lg:px-0">
-          <div
-            className="relative aspect-[4/5] w-full mx-auto lg:mx-0"
-            style={{
-              maxWidth: "min(92vw, 420px)",
-              ["--frame-inset" as string]: "clamp(0.75rem, 2.2vw, 2rem)",
-              ["--corner-clip" as string]: "clamp(28px, 8vw, 48px)",
-            }}
-          >
-            <div
-              aria-hidden
-              className="absolute -z-10 opacity-40"
-              style={{
-                inset: "calc(-1 * var(--frame-inset))",
-                backgroundImage:
-                  "repeating-linear-gradient(135deg, #D8D2C2 0px, #D8D2C2 1px, transparent 1px, transparent 14px)",
-                animation: reduceMotion ? undefined : "driftLines 30s linear infinite",
-              }}
-            />
-
-            <div
-              className="relative h-full w-full overflow-hidden bg-[#EFE8D8] shadow-[0_20px_50px_-24px_rgba(22,20,15,0.4)]"
-              style={{
-                clipPath:
-                  "polygon(var(--corner-clip) 0, 100% 0, 100% 100%, 0 100%, 0 var(--corner-clip))",
-              }}
+            <motion.a
+              href="#"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.5, delay: 0.25 }}
+              className="mt-6 sm:mt-7 inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-semibold text-[#111111] border-b border-[#111111] pb-0.5 hover:gap-2.5 hover:text-[#16A34A] hover:border-[#16A34A] transition-all"
             >
-              <AnimatePresence mode="sync">
-                <motion.div
-                  key={slide.id}
-                  initial={
-                    reduceMotion
-                      ? undefined
-                      : { clipPath: "polygon(0 0, 0 0, 0 100%, 0 100%)" }
-                  }
-                  animate={{ clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)" }}
-                  exit={reduceMotion ? undefined : { opacity: 0 }}
-                  transition={{ duration: 0.85, ease: [0.65, 0, 0.35, 1] }}
-                  className="absolute inset-0"
-                >
-                  <Image
-                    src={slide.image}
-                    alt={slide.alt}
-                    fill
-                    priority={active === 0}
-                    sizes="(min-width: 1024px) 460px, min(420px, 92vw)"
-                    className="object-cover object-center"
-                  />
-                </motion.div>
-              </AnimatePresence>
-            </div>
-
-            {/* Corner badge — star rating for service slides, a persona
-                stat (openings / businesses listed) for jobs & business
-                slides. Keeps one shared container so layout doesn't shift
-                between slide types. */}
-            <div className="absolute bottom-0 left-0 flex items-center gap-2 border-t border-r border-[#16140F]/10 bg-[#F7F5F1] px-3 py-1.5 sm:px-4 sm:py-2">
-              {slide.variant === "service" ? (
-                <>
-                  <span className="font-heading text-[13px] font-semibold tabular-nums text-[#16140F] sm:text-[14px]">
-                    {slide.rating}
-                  </span>
-                  <Star className="h-3 w-3 shrink-0 fill-[#B98B4E] text-[#B98B4E]" />
-                  <span className="font-mono text-[8px] uppercase tracking-[0.14em] text-[#8A8578] sm:text-[9px]">
-                    Rated
-                  </span>
-                </>
-              ) : (
-                <>
-                  <span className="font-heading text-[13px] font-semibold tabular-nums text-[#16140F] sm:text-[14px]">
-                    {slide.stat.value}
-                  </span>
-                  {PersonaIcon && (
-                    <PersonaIcon className="h-3 w-3 shrink-0 text-[#B98B4E]" />
-                  )}
-                  <span className="font-mono text-[8px] uppercase tracking-[0.14em] text-[#8A8578] sm:text-[9px]">
-                    {slide.stat.label}
-                  </span>
-                </>
-              )}
-            </div>
+              Explore all services
+              <span aria-hidden="true">→</span>
+            </motion.a>
           </div>
+
+          {/* ===== Right column — Image collage ===== */}
+          <motion.div
+            initial={{ opacity: 0, x: 24 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="w-full lg:w-[54%]"
+          >
+            <div className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:max-w-[560px] mx-auto">
+              {/* Left sub-column */}
+              <div className="flex flex-col gap-2.5 sm:gap-3">
+                <div className="relative w-full h-[150px] sm:h-[200px] md:h-[240px] lg:h-[280px] rounded-2xl overflow-hidden group">
+                  <img
+                    src={collage.topLeft.src}
+                    alt={collage.topLeft.alt}
+                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <div className="relative w-full h-[65px] sm:h-[85px] md:h-[100px] lg:h-[110px] rounded-2xl overflow-hidden group">
+                  <img
+                    src={collage.bottomLeft.src}
+                    alt={collage.bottomLeft.alt}
+                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+              </div>
+
+              {/* Right sub-column */}
+              <div className="flex flex-col gap-2.5 sm:gap-3">
+                <div className="relative w-full h-[90px] sm:h-[120px] md:h-[145px] lg:h-[165px] rounded-2xl overflow-hidden group">
+                  <img
+                    src={collage.topRight.src}
+                    alt={collage.topRight.alt}
+                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <div className="relative w-full h-[125px] sm:h-[165px] md:h-[195px] lg:h-[225px] rounded-2xl overflow-hidden group">
+                  <img
+                    src={collage.bottomRight.src}
+                    alt={collage.bottomRight.alt}
+                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+              </div>
+            </div>
+          </motion.div>
         </div>
       </div>
     </section>

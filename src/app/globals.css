@@ -131,3 +131,9 @@
     @apply font-sans;
   }
 }
+/* Prevents the page from ever growing wider than the viewport,
+   even if a decorative element bleeds past its container. */
+html, body {
+  overflow-x: hidden;
+  max-width: 100%;
+}

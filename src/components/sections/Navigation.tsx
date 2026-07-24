@@ -1,297 +1,318 @@
 "use client";
 
-import Link from "next/link";
-import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
-import { Menu, X, ChevronDown, Briefcase, Building2, UserSearch, Search } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+  Menu,
+  X,
+  ChevronDown,
+  Briefcase,
+  Building2,
+  UserCog,
+  User,
+  Search,
+} from "lucide-react";
+
+const NAV_ITEMS = [
+  { title: "Home", href: "/" },
+  { title: "Services", href: "#services" },
+  { title: "About", href: "#about" },
+  { title: "Contact", href: "#contact" },
+];
+
+const SEARCH_ITEMS = [
+  "Electrician",
+  "Plumber",
+  "Home Cleaning",
+  "Salon at Home",
+  "AC Repair",
+  "Carpenter",
+  "Painter",
+  "RO Service",
+  "Bathroom Cleaning",
+  "Pest Control",
+  "Appliance Repair",
+  "Packers & Movers",
+];
 
 const REGISTER_OPTIONS = [
   {
-    label: "Service Provider",
-    description: "List your services and get bookings",
-    href: "/register/service-provider",
-    icon: Briefcase,
+    title: "Customer",
+    icon: User,
+    href: "/register/customer",
+    desc: "Book trusted local services",
   },
   {
-    label: "Business",
-    description: "Register your business on City Connect",
-    href: "/register/business",
+    title: "Service Provider",
+    icon: UserCog,
+    href: "/register/provider",
+    desc: "Offer professional services",
+  },
+  {
+    title: "Business",
     icon: Building2,
+    href: "/register/business",
+    desc: "Hire professionals & post jobs",
   },
   {
-    label: "Job Seeker",
-    description: "Find work opportunities near you",
-    href: "/register/job-seeker",
-    icon: UserSearch,
+    title: "Job Seeker",
+    icon: Briefcase,
+    href: "/register/jobseeker",
+    desc: "Apply for nearby opportunities",
   },
 ];
 
-// Rotates through the "Search for '...'" hint, Urban-Company style, so the
-// bar hints at what people can search for instead of a static placeholder.
-const SEARCH_EXAMPLES = [
-  "AC repair",
-  "Home cleaning",
-  "Electrician",
-  "Salon at home",
-  "Plumber",
-  "Pet grooming",
-];
-
-// Height of the fixed header. Kept in one place so the spacer below
-// and any page-level offsets always stay in sync with the real height.
-const HEADER_HEIGHT = 64; // px
-
-// Shared search bar — used in the desktop header (centered, fixed width)
-// and again pinned to the top of the mobile menu (full width). No nav
-// links to replace it competed for attention, so this is now the primary
-// way people get into the product from the header.
-function ServiceSearch({ className = "" }: { className?: string }) {
+function AnimatedSearch() {
   const [value, setValue] = useState("");
-  const [exampleIndex, setExampleIndex] = useState(0);
+  const [index, setIndex] = useState(0);
 
-  useEffect(() => {
-    const t = setInterval(() => {
-      setExampleIndex((i) => (i + 1) % SEARCH_EXAMPLES.length);
-    }, 2600);
-    return () => clearInterval(t);
-  }, []);
+  useState(() => {
+    const timer = setInterval(() => {
+      setIndex((prev) => (prev + 1) % SEARCH_ITEMS.length);
+    }, 2200);
+
+    return () => clearInterval(timer);
+  });
 
   return (
-    <div
-      className={`group relative flex h-10 w-full items-center gap-2 rounded-full border border-border bg-card px-4 transition-colors duration-300 focus-within:border-foreground/40 ${className}`}
-    >
-      <Search className="h-4 w-4 shrink-0 text-muted-foreground" />
+    <div className="group relative flex h-11 w-full items-center rounded-xl border border-gray-200 bg-[#FAFAFA] px-4 transition-all duration-300 focus-within:border-[#1F5F5B] focus-within:shadow-md">
+
+      <Search
+        size={18}
+        className="mr-3 text-gray-400 group-focus-within:text-[#1F5F5B]"
+      />
+
       <input
-        type="text"
         value={value}
         onChange={(e) => setValue(e.target.value)}
-        aria-label="Search for a service"
-        className="h-full w-full min-w-0 bg-transparent text-[13.5px] text-foreground outline-none"
+        className="h-full w-full bg-transparent text-sm text-gray-800 outline-none placeholder-transparent"
       />
+
       {value === "" && (
-        <div className="pointer-events-none absolute inset-y-0 left-10 right-4 flex items-center overflow-hidden whitespace-nowrap text-[13.5px] text-muted-foreground">
-          <span className="shrink-0">Search for&nbsp;</span>
+        <div className="pointer-events-none absolute left-11 right-4 flex items-center overflow-hidden whitespace-nowrap text-sm text-gray-500">
+
+          <span>Search for&nbsp;</span>
+
           <AnimatePresence mode="wait">
             <motion.span
-              key={SEARCH_EXAMPLES[exampleIndex]}
-              initial={{ y: 10, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              exit={{ y: -10, opacity: 0 }}
-              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-              className="truncate font-medium text-foreground/80"
+              key={SEARCH_ITEMS[index]}
+              initial={{
+                y: 18,
+                opacity: 0,
+              }}
+              animate={{
+                y: 0,
+                opacity: 1,
+              }}
+              exit={{
+                y: -18,
+                opacity: 0,
+              }}
+              transition={{
+                duration: 0.35,
+              }}
+              className="font-semibold text-[#1F5F5B]"
             >
-              &lsquo;{SEARCH_EXAMPLES[exampleIndex]}&rsquo;
+              {SEARCH_ITEMS[index]}
             </motion.span>
           </AnimatePresence>
+
         </div>
       )}
     </div>
   );
 }
 
-export function Navigation() {
-  const [scrolled, setScrolled] = useState(false);
+export default function Navigation() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const { scrollYProgress } = useScroll();
-  const progress = useSpring(scrollYProgress, {
-    stiffness: 200,
-    damping: 30,
-    restDelta: 0.001,
-  });
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 60);
-    onScroll();
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  // Lock body scroll while the mobile menu is open, and always close
-  // the mobile menu if the viewport grows back to desktop size.
-  useEffect(() => {
-    document.body.style.overflow = mobileOpen ? "hidden" : "";
-    const onResize = () => {
-      if (window.innerWidth >= 768) setMobileOpen(false);
-    };
-    window.addEventListener("resize", onResize);
-    return () => {
-      document.body.style.overflow = "";
-      window.removeEventListener("resize", onResize);
-    };
-  }, [mobileOpen]);
+  const [registerOpen, setRegisterOpen] = useState(false);
 
   return (
-    <>
-      <motion.div
-        className="fixed inset-x-0 top-0 z-[60] h-[2px] origin-left bg-foreground"
-        style={{ scaleX: progress }}
-      />
-      <motion.header
-        initial={{ y: -24, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
-          scrolled
-            ? "border-b border-border/60 bg-background/80 backdrop-blur-md"
-            : "border-b border-transparent bg-background/60 backdrop-blur-sm"
-        }`}
-        style={{ height: HEADER_HEIGHT }}
-      >
-        <nav className="mx-auto flex h-full w-full max-w-6xl items-center justify-between gap-4 px-6 sm:px-8">
-          <Link href="/" className="flex shrink-0 items-center gap-2 group">
-            <span className="relative flex h-2 w-2 shrink-0">
-              <span className="absolute inline-flex h-full w-full rounded-full bg-black opacity-75 transition-transform duration-300 group-hover:scale-150" />
-            </span>
-            <span className="whitespace-nowrap font-heading text-[16px] tracking-[-0.01em] text-black">
-              City Connect
-            </span>
-          </Link>
+    <header className="sticky top-0 z-50 bg-[#FAFAFA]/70 backdrop-blur-xl">
+      <div className="mx-auto max-w-7xl px-5 py-4">
+        <nav className="flex items-center justify-between rounded-full border border-gray-200 bg-white px-7 py-4 shadow-lg">
 
-          {/* Service search — replaces the old Services/Jobs/Businesses
-              links. Centered, takes the header's free space on desktop. */}
-          <div className="hidden flex-1 justify-center md:flex">
-            <ServiceSearch className="max-w-sm" />
-          </div>
+          {/* Logo */}
+          <a href="/" className="flex items-center gap-3">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-[#1F5F5B] to-[#2C8A84] text-lg font-bold text-white shadow-lg">
+              C
+            </div>
 
-          {/* Desktop actions */}
-          <div className="hidden shrink-0 items-center gap-2 md:flex">
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button
-                  variant="ghost"
-                  className="whitespace-nowrap text-[13.5px] text-black hover:bg-black/5 hover:text-black"
-                >
-                  Register as
-                  <ChevronDown className="ml-1 h-3.5 w-3.5" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-64">
-                {REGISTER_OPTIONS.map((option) => (
-                  <DropdownMenuItem key={option.href} asChild>
-                    <Link
-                      href={option.href}
-                      className="flex items-start gap-3 py-2"
-                    >
-                      <option.icon className="mt-0.5 h-4 w-4 shrink-0 text-black/60" />
-                      <span className="flex flex-col">
-                        <span className="text-[13.5px] font-medium text-black">
-                          {option.label}
-                        </span>
-                        <span className="text-[12px] text-black/50">
-                          {option.description}
-                        </span>
-                      </span>
-                    </Link>
-                  </DropdownMenuItem>
-                ))}
-              </DropdownMenuContent>
-            </DropdownMenu>
+            <div>
+              <h2 className="text-xl font-bold text-gray-900">
+                City
+                <span className="text-[#1F5F5B]">Connect</span>
+              </h2>
 
-            <Button
-              variant="ghost"
-              className="whitespace-nowrap text-[13.5px] text-black hover:bg-black/5 hover:text-black"
+              <p className="text-xs text-gray-500">
+                Connecting People & Services
+              </p>
+            </div>
+          </a>
+
+          {/* Desktop Nav */}
+        <div className="hidden lg:flex flex-1 items-center justify-center gap-8">
+
+  {NAV_ITEMS.map((item) => (
+    <a
+      key={item.title}
+      href={item.href}
+      className="text-sm font-semibold text-gray-700 hover:text-[#1F5F5B] transition"
+    >
+      {item.title}
+    </a>
+  ))}
+
+  <div className="w-[340px]">
+    <AnimatedSearch />
+  </div>
+
+</div>
+
+          {/* Desktop Buttons */}
+          <div className="hidden lg:flex items-center gap-3">
+
+            <div className="relative">
+
+              <button
+                onClick={() => setRegisterOpen(!registerOpen)}
+                className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#1F5F5B] to-[#2D8A84] px-5 py-3 text-sm font-semibold text-white shadow-lg"
+              >
+                Register
+
+                <ChevronDown
+                  size={18}
+                  className={`transition-transform ${
+                    registerOpen ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
+
+              <AnimatePresence>
+                {registerOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: 10 }}
+                    transition={{ duration: 0.2 }}
+                    className="absolute right-0 mt-3 w-72 rounded-2xl border border-gray-200 bg-white p-2 shadow-2xl"
+                  >
+                    {REGISTER_OPTIONS.map((item) => (
+                      <a
+                        key={item.title}
+                        href={item.href}
+                        onClick={() => setRegisterOpen(false)}
+                        className="flex items-center gap-3 rounded-xl px-3 py-3 hover:bg-[#F5FBFA] transition"
+                      >
+                        <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#E8F5F3]">
+                          <item.icon
+                            className="text-[#1F5F5B]"
+                            size={18}
+                          />
+                        </div>
+
+                        <div>
+                          <h4 className="text-sm font-semibold">
+                            {item.title}
+                          </h4>
+
+                          <p className="text-[11px] text-gray-500">
+                            {item.desc}
+                          </p>
+                        </div>
+                      </a>
+                    ))}
+                  </motion.div>
+                )}
+              </AnimatePresence>
+
+            </div>
+
+            <a
+              href="/login"
+              className="rounded-xl border border-[#1F5F5B] px-5 py-3 text-sm font-semibold text-[#1F5F5B] hover:bg-[#1F5F5B] hover:text-white transition"
             >
               Login
-            </Button>
-            <motion.div whileTap={{ scale: 0.96 }}>
-              <Button className="whitespace-nowrap rounded-xl bg-black text-[13.5px] text-white hover:bg-black/85">
-                Get Started
-              </Button>
-            </motion.div>
+            </a>
+
           </div>
 
-          {/* Mobile toggle */}
+          {/* Mobile Button */}
           <button
-            type="button"
-            aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            aria-expanded={mobileOpen}
-            onClick={() => setMobileOpen((v) => !v)}
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-black transition-colors hover:bg-black/5 md:hidden"
+            onClick={() => setMobileOpen(!mobileOpen)}
+            className="rounded-xl bg-gray-100 p-2 lg:hidden"
           >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {mobileOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
+
         </nav>
-      </motion.header>
 
-      {/* Spacer: reserves the header's height in normal document flow so
-          page/hero content is never covered by the fixed header, on any
-          screen size. */}
-      <div style={{ height: HEADER_HEIGHT }} aria-hidden="true" />
-
-      {/* Mobile menu panel */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-40 bg-background/95 backdrop-blur-md md:hidden"
-            style={{ top: HEADER_HEIGHT }}
-          >
+        {/* Mobile Menu */}
+        <AnimatePresence>
+          {mobileOpen && (
             <motion.div
-              initial={{ y: -16, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              exit={{ y: -16, opacity: 0 }}
-              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              className="flex h-full flex-col overflow-y-auto px-6 py-6"
+              initial={{ opacity: 0, y: -15 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -15 }}
+              className="mt-3 rounded-3xl border bg-white p-6 shadow-xl lg:hidden"
             >
-              {/* Search now leads the mobile menu too, in place of the
-                  old Services/Jobs/Businesses link list. */}
-              <ServiceSearch />
-
-              <div className="my-5 h-px bg-black/10" />
-
-              <p className="px-3 pb-2 text-[12px] font-medium uppercase tracking-wide text-black/40">
-                Register as
-              </p>
-              <div className="flex flex-col gap-1">
-                {REGISTER_OPTIONS.map((option) => (
-                  <Link
-                    key={option.href}
-                    href={option.href}
+              <div className="space-y-2">
+                {NAV_ITEMS.map((item) => (
+                  <a
+                    key={item.title}
+                    href={item.href}
                     onClick={() => setMobileOpen(false)}
-                    className="flex items-start gap-3 rounded-lg px-3 py-3 transition-colors hover:bg-black/5"
+                    className="block rounded-xl px-4 py-3 hover:bg-gray-100"
                   >
-                    <option.icon className="mt-0.5 h-4 w-4 shrink-0 text-black/60" />
-                    <span className="flex flex-col">
-                      <span className="text-[14px] font-medium text-black">
-                        {option.label}
-                      </span>
-                      <span className="text-[12px] text-black/50">
-                        {option.description}
-                      </span>
-                    </span>
-                  </Link>
+                    {item.title}
+                  </a>
                 ))}
               </div>
 
-              <div className="mt-auto flex flex-col gap-2 pt-6">
-                <Button
-                  variant="outline"
-                  className="w-full justify-center text-[14px] text-black"
-                  onClick={() => setMobileOpen(false)}
+              <div className="mt-6 border-t pt-5">
+
+                <p className="mb-3 font-semibold">
+                  Register As
+                </p>
+
+                <div className="space-y-2">
+                  {REGISTER_OPTIONS.map((item) => (
+                    <a
+                      key={item.title}
+                      href={item.href}
+                      className="flex items-center gap-3 rounded-xl border p-3 hover:bg-[#F5FBFA]"
+                    >
+                      <item.icon
+                        className="text-[#1F5F5B]"
+                        size={20}
+                      />
+
+                      <div>
+                        <h4 className="font-medium">
+                          {item.title}
+                        </h4>
+
+                        <p className="text-xs text-gray-500">
+                          {item.desc}
+                        </p>
+                      </div>
+                    </a>
+                  ))}
+                </div>
+
+                <a
+                  href="/login"
+                  className="mt-5 block rounded-xl bg-[#1F5F5B] py-3 text-center font-semibold text-white"
                 >
                   Login
-                </Button>
-                <Button
-                  className="w-full justify-center rounded-xl bg-black text-[14px] text-white hover:bg-black/85"
-                  onClick={() => setMobileOpen(false)}
-                >
-                  Get Started
-                </Button>
+                </a>
+
               </div>
             </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </>
+          )}
+        </AnimatePresence>
+
+      </div>
+    </header>
   );
 }
