@@ -1,25 +1,44 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Noto_Sans, Playfair_Display } from "next/font/google";
+import { Inter, Outfit } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
+import { ThemeProvider } from "@/components/providers/ThemeProvider";
+import { I18nProvider } from "@/lib/i18n";
 
-const playfairDisplayHeading = Playfair_Display({subsets:['latin'],variable:'--font-heading'});
-
-const notoSans = Noto_Sans({subsets:['latin'],variable:'--font-sans'});
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const inter = Inter({
   subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const outfit = Outfit({
   subsets: ["latin"],
+  variable: "--font-heading",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "CityConnect",
-  description: "Your city's trusted service marketplace — verified professionals for home services, repairs, cleaning, and more.",
+  title: "CityConnect — Trusted Home Services, On Demand",
+  description:
+    "Book verified professionals for electrical, plumbing, cleaning, painting, AC repair, salon, and more in Belagavi. Fast, reliable, affordable home services marketplace.",
+  keywords: [
+    "home services",
+    "Belagavi",
+    "electrician",
+    "plumber",
+    "cleaning",
+    "salon at home",
+    "AC repair",
+    "verified professionals",
+    "book services online",
+  ],
+  openGraph: {
+    title: "CityConnect — Trusted Home Services, On Demand",
+    description:
+      "Book verified professionals for any home service in Belagavi. Fast, reliable, and affordable.",
+    type: "website",
+    locale: "en_IN",
+  },
   icons: {
     icon: "/icon.svg",
   },
@@ -33,9 +52,31 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={cn("h-full", "antialiased", geistSans.variable, geistMono.variable, "font-sans", notoSans.variable, playfairDisplayHeading.variable)}
+      suppressHydrationWarning
+      className={cn("h-full antialiased", inter.variable, outfit.variable)}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <head>
+        {/* Inline script to prevent theme flash */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function() {
+                try {
+                  var theme = localStorage.getItem('cityconnect-theme');
+                  if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                    document.documentElement.classList.add('dark');
+                  }
+                } catch(e) {}
+              })();
+            `,
+          }}
+        />
+      </head>
+      <body className="min-h-full flex flex-col font-sans">
+        <ThemeProvider>
+          <I18nProvider>{children}</I18nProvider>
+        </ThemeProvider>
+      </body>
     </html>
   );
 }

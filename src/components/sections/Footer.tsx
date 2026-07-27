@@ -1,149 +1,167 @@
 "use client";
 
 import Link from "next/link";
-import { MapPin, Mail, Phone, ArrowUp } from "lucide-react";
-import {
-  FaFacebook,
-  FaInstagram,
-  FaLinkedin,
-  FaXTwitter,
-} from "react-icons/fa6";
+import { ArrowUp, Globe, Sun, Moon, Monitor, MapPin } from "lucide-react";
+import { useTheme } from "next-themes";
+import { useTranslation, LOCALES } from "@/lib/i18n";
+import { SITE_NAME } from "@/constants/site";
+import { useState, useEffect } from "react";
 
 export default function Footer() {
-  return (
-    <footer className="border-t border-[#DCE8E6] bg-[#F7FBFA]">
-      <div className="mx-auto max-w-7xl px-6 py-20">
-        {/* Main Grid */}
-        <div className="grid gap-14 md:grid-cols-2 lg:grid-cols-4">
-          {/* Brand */}
-          <div>
-            <h2 className="text-2xl font-bold tracking-tight text-[#1F5F5B]">
-              City<span className="font-semibold">Connect</span>
-            </h2>
+  const { theme, setTheme } = useTheme();
+  const { t, locale, setLocale } = useTranslation();
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
 
-            <p className="mt-5 max-w-sm text-[15px] leading-7 text-slate-500">
-              Connecting customers with verified professionals, trusted
-              businesses and local opportunities across India.
+  const columns = [
+    {
+      titleKey: "footer.company",
+      links: [
+        { key: "footer.aboutUs", href: "/about" },
+        { key: "footer.careers", href: "/careers" },
+        { key: "footer.blog", href: "/blog" },
+        { key: "footer.contactUs", href: "/contact" },
+      ],
+    },
+    {
+      titleKey: "footer.servicesTitle",
+      links: [
+        { key: "footer.allServices", href: "/services" },
+        { key: "footer.homeServices", href: "/services/home" },
+        { key: "footer.salonSpa", href: "/services/salon" },
+        { key: "footer.repairs", href: "/services/repairs" },
+      ],
+    },
+    {
+      titleKey: "footer.providersTitle",
+      links: [
+        { key: "footer.registerPro", href: "/register/provider" },
+        { key: "footer.dashboard", href: "/provider/dashboard" },
+      ],
+    },
+    {
+      titleKey: "footer.support",
+      links: [
+        { key: "footer.helpCenter", href: "/help" },
+        { key: "footer.privacy", href: "/privacy" },
+        { key: "footer.terms", href: "/terms" },
+        { key: "footer.cancellation", href: "/cancellation" },
+      ],
+    },
+  ];
+
+  const socials = [
+    { label: "Twitter", path: "M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" },
+    { label: "Instagram", path: "M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" },
+    { label: "LinkedIn", path: "M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" },
+  ];
+
+  return (
+    <footer id="contact" className="border-t border-border bg-card dark:bg-card/50">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Main grid */}
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 py-16">
+          {/* Brand column — spans 2 */}
+          <div className="col-span-2">
+            <div className="flex items-center gap-2.5 mb-4">
+              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-primary/70">
+                <span className="text-sm font-bold text-white">C</span>
+              </div>
+              <span className="font-heading text-lg font-bold text-foreground">{SITE_NAME}</span>
+            </div>
+            <p className="text-sm text-muted-foreground leading-relaxed mb-6 max-w-sm">
+              {t("footer.tagline")}
             </p>
 
-            <div className="mt-8 flex items-center gap-3">
-              {[FaFacebook, FaInstagram, FaLinkedin, FaXTwitter].map(
-                (Icon, index) => (
-                  <a
-                    key={index}
-                    href="#"
-                    className="flex h-10 w-10 items-center justify-center rounded-full border border-[#DCE8E6] bg-white text-slate-500 transition-all duration-300 hover:-translate-y-1 hover:border-[#1F5F5B] hover:bg-[#1F5F5B] hover:text-white"
-                  >
-                    <Icon size={17} />
-                  </a>
-                )
-              )}
-            </div>
-          </div>
-
-          {/* Services */}
-          <div>
-            <h3 className="mb-5 text-sm font-semibold uppercase tracking-[0.2em] text-[#1F5F5B]">
-              Services
-            </h3>
-
-            <div className="flex flex-col gap-3 text-[15px] text-slate-500">
-              {[
-                "Home Services",
-                "Salon & Spa",
-                "Electrician",
-                "Plumbing",
-                "Cleaning",
-                "Painting",
-              ].map((item) => (
-                <Link
-                  key={item}
+            {/* Social links */}
+            <div className="flex items-center gap-2">
+              {socials.map((s) => (
+                <a
+                  key={s.label}
                   href="#"
-                  className="transition-all duration-300 hover:translate-x-1 hover:text-[#1F5F5B]"
+                  aria-label={s.label}
+                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-border text-muted-foreground hover:text-foreground hover:border-primary/30 hover:bg-primary/5 transition-all"
                 >
-                  {item}
-                </Link>
+                  <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d={s.path} /></svg>
+                </a>
               ))}
             </div>
           </div>
 
-          {/* Company */}
-          <div>
-            <h3 className="mb-5 text-sm font-semibold uppercase tracking-[0.2em] text-[#1F5F5B]">
-              Company
-            </h3>
-
-            <div className="flex flex-col gap-3 text-[15px] text-slate-500">
-              {[
-                "About",
-                "Careers",
-                "Privacy Policy",
-                "Terms",
-                "Help Center",
-                "Blogs",
-              ].map((item) => (
-                <Link
-                  key={item}
-                  href="#"
-                  className="transition-all duration-300 hover:translate-x-1 hover:text-[#1F5F5B]"
-                >
-                  {item}
-                </Link>
-              ))}
+          {/* Link columns */}
+          {columns.map((col) => (
+            <div key={col.titleKey}>
+              <h4 className="text-xs font-semibold uppercase tracking-[0.15em] text-foreground mb-4">
+                {t(col.titleKey)}
+              </h4>
+              <ul className="space-y-2.5">
+                {col.links.map((link) => (
+                  <li key={link.key}>
+                    <Link href={link.href} className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                      {t(link.key)}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </div>
-          </div>
-
-          {/* Contact */}
-          <div>
-            <h3 className="mb-5 text-sm font-semibold uppercase tracking-[0.2em] text-[#1F5F5B]">
-              Contact
-            </h3>
-
-            <div className="space-y-5 text-[15px] text-slate-500">
-              <div className="flex items-start gap-3">
-                <MapPin
-                  size={17}
-                  className="mt-1 flex-shrink-0 text-[#1F5F5B]"
-                />
-                <span>Belagavi, Karnataka, India</span>
-              </div>
-
-              <div className="flex items-start gap-3">
-                <Phone
-                  size={17}
-                  className="mt-1 flex-shrink-0 text-[#1F5F5B]"
-                />
-                <span>+91 XXXXX XXXXX</span>
-              </div>
-
-              <div className="flex items-start gap-3">
-                <Mail
-                  size={17}
-                  className="mt-1 flex-shrink-0 text-[#1F5F5B]"
-                />
-                <span>support@cityconnect.in</span>
-              </div>
-            </div>
-          </div>
+          ))}
         </div>
 
-        {/* Bottom */}
-        <div className="mt-20 flex flex-col items-center justify-between gap-6 border-t border-[#DCE8E6] pt-8 md:flex-row">
-          <p className="text-sm text-slate-500">
-            © {new Date().getFullYear()} CityConnect. All rights reserved.
-          </p>
+        {/* Bottom bar */}
+        <div className="border-t border-border py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex flex-col sm:flex-row items-center gap-2 text-xs text-muted-foreground">
+            <span>© {new Date().getFullYear()} {SITE_NAME}. {t("footer.copyright")}</span>
+            <span className="hidden sm:inline">·</span>
+            <span className="flex items-center gap-1">
+              <MapPin className="h-3 w-3" />
+              {t("footer.madeIn")}
+            </span>
+          </div>
 
-          <button
-            onClick={() =>
-              window.scrollTo({
-                top: 0,
-                behavior: "smooth",
-              })
-            }
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-[#DCE8E6] bg-white text-[#1F5F5B] transition-all duration-300 hover:-translate-y-1 hover:border-[#1F5F5B] hover:bg-[#1F5F5B] hover:text-white"
-          >
-            <ArrowUp size={17} />
-          </button>
+          <div className="flex items-center gap-3">
+            {/* Language selector */}
+            <div className="flex items-center gap-1">
+              <Globe className="h-3.5 w-3.5 text-muted-foreground" />
+              <select
+                value={locale}
+                onChange={(e) => setLocale(e.target.value as "en" | "hi" | "kn" | "mr")}
+                className="bg-transparent text-xs text-muted-foreground border-none outline-none cursor-pointer"
+              >
+                {LOCALES.map((l) => (
+                  <option key={l.code} value={l.code}>{l.nativeLabel}</option>
+                ))}
+              </select>
+            </div>
+
+            {/* Theme toggle */}
+            {mounted && (
+              <div className="flex items-center rounded-lg border border-border overflow-hidden">
+                {[
+                  { val: "light", Icon: Sun },
+                  { val: "dark", Icon: Moon },
+                  { val: "system", Icon: Monitor },
+                ].map(({ val, Icon }) => (
+                  <button
+                    key={val}
+                    onClick={() => setTheme(val)}
+                    className={`p-1.5 transition-colors ${theme === val ? "bg-primary/10 text-primary" : "text-muted-foreground hover:text-foreground"}`}
+                    aria-label={`${val} theme`}
+                  >
+                    <Icon className="h-3.5 w-3.5" />
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {/* Back to top */}
+            <button
+              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+              className="flex h-8 w-8 items-center justify-center rounded-lg border border-border text-muted-foreground hover:text-foreground hover:border-primary/30 transition-all"
+              aria-label="Back to top"
+            >
+              <ArrowUp className="h-3.5 w-3.5" />
+            </button>
+          </div>
         </div>
       </div>
     </footer>

@@ -1,173 +1,197 @@
 "use client";
 
 import { motion } from "framer-motion";
-import {
-  Sparkles,
-  Scissors,
-  UserRound,
-  SprayCan,
-  Layers,
-  PaintRoller,
-  Wind,
-  Wrench,
-} from "lucide-react";
+import { ArrowRight, Sparkles, Star, Users, Calendar, TrendingUp } from "lucide-react";
+import { useTranslation } from "@/lib/i18n";
 
-const categories = [
-  { name: "InstaHelp", icon: Sparkles, timing: null },
-  { name: "Women's Salon & Spa", icon: Scissors, timing: "45 mins" },
-  { name: "Men's Salon & Massage", icon: UserRound, timing: "45 mins" },
-  { name: "Cleaning & Pest Control", icon: SprayCan, timing: null },
-  { name: "Wall Panels by Revamp", icon: Layers, timing: null },
-  { name: "Painting & Waterproofing", icon: PaintRoller, timing: null },
-  { name: "AC & Appliance Repair", icon: Wind, timing: "45 mins" },
-  { name: "Electrician, Plumber & Carpenter", icon: Wrench, timing: "29 mins" },
-];
-
-// Real home-service photos (Unsplash), cropped tight to each tile's exact size.
-const collage = {
-  topLeft: {
-    src: "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=460&h=440&fit=crop",
-    alt: "Electrician working on a home panel",
-  },
-  topRight: {
-    src: "https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=460&h=260&fit=crop",
-    alt: "Plumber repairing a pipe",
-  },
-  bottomLeft: {
-    src: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=460&h=170&fit=crop",
-    alt: "Professional home cleaner at work",
-  },
-  bottomRight: {
-    src: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=460&h=350&fit=crop",
-    alt: "Painter finishing a wall",
-  },
-};
+/* Floating dashboard card component */
+function DashCard({ children, className, delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.6, delay: 0.4 + delay }}
+      className={`rounded-2xl border border-border bg-card/80 backdrop-blur-sm p-4 shadow-lg ${className || ""}`}
+    >
+      {children}
+    </motion.div>
+  );
+}
 
 export function Hero() {
+  const { t } = useTranslation();
+
   return (
-    <section className="relative bg-white">
-      <div className="max-w-[1320px] mx-auto px-6 sm:px-8 lg:px-12 xl:px-16">
-        <div className="flex flex-col lg:flex-row gap-8 lg:gap-10 py-8 sm:py-10 lg:py-12">
-          {/* ===== Left column ===== */}
-          <div className="w-full lg:w-[46%] flex flex-col items-center lg:items-start">
-            <motion.span
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4 }}
-              className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] text-[#16A34A] mb-3"
-            >
-              Trusted in every neighbourhood
-            </motion.span>
+    <section className="relative overflow-hidden">
+      {/* Background effects */}
+      <div className="absolute inset-0 gradient-mesh" />
+      <div className="absolute inset-0 grid-dots opacity-30 dark:opacity-10" />
 
-            <motion.h1
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.05 }}
-              className="font-serif text-[30px] sm:text-[36px] md:text-[42px] lg:text-[44px] leading-[1.1] font-medium tracking-tight text-[#111111] max-w-[420px] text-center lg:text-left mb-3"
-            >
-              Home services,
-              <br />
-              <span className="italic font-normal">at your doorstep.</span>
-            </motion.h1>
+      {/* Animated glow orbs */}
+      <div className="absolute top-20 left-[10%] w-72 h-72 rounded-full bg-primary/20 blur-[100px] animate-pulse-soft" />
+      <div className="absolute bottom-20 right-[10%] w-64 h-64 rounded-full bg-accent/15 blur-[100px] animate-pulse-soft" style={{ animationDelay: "1.5s" }} />
 
-            <motion.p
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-28">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          {/* Left: Content */}
+          <div className="max-w-xl">
+            {/* Badge */}
+            <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              className="text-[13px] sm:text-sm text-[#555555] max-w-[380px] text-center lg:text-left leading-relaxed mb-6 sm:mb-7"
+              transition={{ duration: 0.5 }}
+              className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 mb-6"
             >
-              Vetted professionals for salon, repair, cleaning, and more —
-              booked in seconds, done right the first time.
-            </motion.p>
-
-            {/* Services — minimal, no boxed card */}
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.15 }}
-              className="w-full lg:max-w-[480px]"
-            >
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-4 gap-y-5">
-                {categories.map((cat) => (
-                  <motion.div
-                    key={cat.name}
-                    whileHover={{ scale: 1.03 }}
-                    transition={{ duration: 0.2, ease: "easeOut" }}
-                    className="flex flex-col items-center text-center cursor-pointer group"
-                  >
-                    <div className="relative w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#FAFAFA] border border-[#F0F0F0] flex items-center justify-center mb-2 transition-colors group-hover:bg-[#F5F5F5]">
-                      <cat.icon className="w-4 h-4 sm:w-[18px] sm:h-[18px] text-[#2B2B2B]" strokeWidth={1.5} />
-                      {cat.timing && (
-                        <span className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 bg-[#16A34A] text-white text-[7px] sm:text-[8px] font-medium tracking-wide px-1.5 py-0.5 rounded-full whitespace-nowrap">
-                          {cat.timing}
-                        </span>
-                      )}
-                    </div>
-                    <span className="text-[10px] sm:text-[11px] font-medium text-[#2B2B2B] leading-snug tracking-tight">
-                      {cat.name}
-                    </span>
-                  </motion.div>
-                ))}
-              </div>
+              <Sparkles className="h-3.5 w-3.5 text-primary" />
+              <span className="text-xs font-semibold text-primary">{t("hero.badge")}</span>
             </motion.div>
 
-            <motion.a
-              href="#"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.5, delay: 0.25 }}
-              className="mt-6 sm:mt-7 inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-semibold text-[#111111] border-b border-[#111111] pb-0.5 hover:gap-2.5 hover:text-[#16A34A] hover:border-[#16A34A] transition-all"
+            {/* Headline */}
+            <motion.h1
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-foreground leading-[1.1] mb-6"
             >
-              Explore all services
-              <span aria-hidden="true">→</span>
-            </motion.a>
+              {t("hero.title")}
+            </motion.h1>
+
+            {/* Subtitle */}
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="text-lg text-muted-foreground leading-relaxed mb-8 max-w-md"
+            >
+              {t("hero.subtitle")}
+            </motion.p>
+
+            {/* CTAs */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+              className="flex flex-wrap gap-4"
+            >
+              <motion.a
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
+                href="#services"
+                className="inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-3.5 text-sm font-semibold text-primary-foreground shadow-xl shadow-primary/25 hover:shadow-primary/40 transition-shadow"
+              >
+                {t("hero.bookService")}
+                <ArrowRight className="h-4 w-4" />
+              </motion.a>
+              <motion.a
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
+                href="#providers"
+                className="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-6 py-3.5 text-sm font-semibold text-foreground shadow-sm hover:shadow-md hover:border-primary/30 transition-all"
+              >
+                {t("hero.becomeProvider")}
+              </motion.a>
+            </motion.div>
           </div>
 
-          {/* ===== Right column — Image collage ===== */}
-          <motion.div
-            initial={{ opacity: 0, x: 24 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="w-full lg:w-[54%]"
-          >
-            <div className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:max-w-[560px] mx-auto">
-              {/* Left sub-column */}
-              <div className="flex flex-col gap-2.5 sm:gap-3">
-                <div className="relative w-full h-[150px] sm:h-[200px] md:h-[240px] lg:h-[280px] rounded-2xl overflow-hidden group">
-                  <img
-                    src={collage.topLeft.src}
-                    alt={collage.topLeft.alt}
-                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
+          {/* Right: Interactive Dashboard Illustration */}
+          <div className="hidden lg:block relative">
+            <div className="relative w-full aspect-square max-w-lg mx-auto">
+              {/* Main dashboard card */}
+              <DashCard className="absolute top-4 left-4 right-12 z-10" delay={0}>
+                <div className="flex items-center justify-between mb-3">
+                  <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Live Bookings</span>
+                  <span className="flex items-center gap-1 text-xs font-bold text-accent">
+                    <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
+                    Live
+                  </span>
                 </div>
-                <div className="relative w-full h-[65px] sm:h-[85px] md:h-[100px] lg:h-[110px] rounded-2xl overflow-hidden group">
-                  <img
-                    src={collage.bottomLeft.src}
-                    alt={collage.bottomLeft.alt}
-                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
+                <div className="space-y-2.5">
+                  {[
+                    { service: "AC Repair", customer: "Priya S.", time: "2 min ago", status: "Confirmed" },
+                    { service: "Plumbing", customer: "Rahul K.", time: "5 min ago", status: "In Progress" },
+                    { service: "Cleaning", customer: "Anita D.", time: "8 min ago", status: "Completed" },
+                  ].map((booking, i) => (
+                    <motion.div
+                      key={booking.service}
+                      initial={{ opacity: 0, x: -10 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.8 + i * 0.15 }}
+                      className="flex items-center justify-between rounded-lg bg-muted/50 px-3 py-2"
+                    >
+                      <div>
+                        <p className="text-xs font-semibold text-foreground">{booking.service}</p>
+                        <p className="text-[10px] text-muted-foreground">{booking.customer} · {booking.time}</p>
+                      </div>
+                      <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${
+                        booking.status === "Confirmed" ? "bg-primary/10 text-primary" :
+                        booking.status === "In Progress" ? "bg-amber-500/10 text-amber-600 dark:text-amber-400" :
+                        "bg-accent/10 text-accent"
+                      }`}>
+                        {booking.status}
+                      </span>
+                    </motion.div>
+                  ))}
                 </div>
-              </div>
+              </DashCard>
 
-              {/* Right sub-column */}
-              <div className="flex flex-col gap-2.5 sm:gap-3">
-                <div className="relative w-full h-[90px] sm:h-[120px] md:h-[145px] lg:h-[165px] rounded-2xl overflow-hidden group">
-                  <img
-                    src={collage.topRight.src}
-                    alt={collage.topRight.alt}
-                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
+              {/* Floating stats cards */}
+              <DashCard className="absolute bottom-24 left-0 w-40 z-20 animate-float" delay={0.2}>
+                <div className="flex items-center gap-2.5">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/10">
+                    <Star className="h-4 w-4 text-primary" />
+                  </div>
+                  <div>
+                    <p className="text-lg font-bold text-foreground leading-none">4.8</p>
+                    <p className="text-[10px] text-muted-foreground">Avg Rating</p>
+                  </div>
                 </div>
-                <div className="relative w-full h-[125px] sm:h-[165px] md:h-[195px] lg:h-[225px] rounded-2xl overflow-hidden group">
-                  <img
-                    src={collage.bottomRight.src}
-                    alt={collage.bottomRight.alt}
-                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
+              </DashCard>
+
+              <DashCard className="absolute bottom-8 right-4 w-44 z-20 animate-float" delay={0.4} >
+                <div className="flex items-center gap-2.5">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-accent/10">
+                    <Users className="h-4 w-4 text-accent" />
+                  </div>
+                  <div>
+                    <p className="text-lg font-bold text-foreground leading-none">500+</p>
+                    <p className="text-[10px] text-muted-foreground">Active Pros</p>
+                  </div>
                 </div>
-              </div>
+              </DashCard>
+
+              <DashCard className="absolute top-4 right-0 w-36 z-20 animate-float" delay={0.3}>
+                <div className="flex items-center gap-2.5">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-500/10">
+                    <Calendar className="h-4 w-4 text-amber-500" />
+                  </div>
+                  <div>
+                    <p className="text-lg font-bold text-foreground leading-none">127</p>
+                    <p className="text-[10px] text-muted-foreground">Today</p>
+                  </div>
+                </div>
+              </DashCard>
+
+              {/* Growth chart card */}
+              <DashCard className="absolute bottom-28 right-0 w-48 z-10" delay={0.5}>
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-[10px] font-semibold text-muted-foreground">Growth</span>
+                  <TrendingUp className="h-3 w-3 text-accent" />
+                </div>
+                <div className="flex items-end gap-1 h-12">
+                  {[30, 45, 35, 55, 40, 65, 50, 70, 60, 80, 75, 90].map((h, i) => (
+                    <motion.div
+                      key={i}
+                      initial={{ height: 0 }}
+                      animate={{ height: `${h}%` }}
+                      transition={{ delay: 1.2 + i * 0.05, duration: 0.4 }}
+                      className="flex-1 rounded-sm bg-primary/20"
+                      style={{ minHeight: 2 }}
+                    />
+                  ))}
+                </div>
+              </DashCard>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>
