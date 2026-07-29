@@ -1,51 +1,51 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUp, Globe, Sun, Moon, Monitor, MapPin } from "lucide-react";
-import { useTheme } from "next-themes";
-import { useTranslation, LOCALES } from "@/lib/i18n";
+import { ArrowUp, Sun, Moon, Monitor, MapPin } from "lucide-react";
+import { useTheme } from "@/components/providers/ThemeProvider";
 import { SITE_NAME } from "@/constants/site";
 import { useState, useEffect } from "react";
+import { useTranslation } from "@/lib/i18n";
 
 export default function Footer() {
   const { theme, setTheme } = useTheme();
-  const { t, locale, setLocale } = useTranslation();
+  const { t } = useTranslation();
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
 
   const columns = [
     {
-      titleKey: "footer.company",
+      title: t("footer.company") !== "footer.company" ? t("footer.company") : "Company",
       links: [
-        { key: "footer.aboutUs", href: "/about" },
-        { key: "footer.careers", href: "/careers" },
-        { key: "footer.blog", href: "/blog" },
-        { key: "footer.contactUs", href: "/contact" },
+        { label: t("footer.aboutUs") !== "footer.aboutUs" ? t("footer.aboutUs") : "About Us", href: "/about" },
+        { label: t("footer.careers") !== "footer.careers" ? t("footer.careers") : "Careers", href: "/careers" },
+        { label: t("footer.blog") !== "footer.blog" ? t("footer.blog") : "Blog", href: "/blog" },
+        { label: t("footer.contactUs") !== "footer.contactUs" ? t("footer.contactUs") : "Contact Us", href: "/contact" },
       ],
     },
     {
-      titleKey: "footer.servicesTitle",
+      title: t("footer.servicesTitle") !== "footer.servicesTitle" ? t("footer.servicesTitle") : "Services",
       links: [
-        { key: "footer.allServices", href: "/services" },
-        { key: "footer.homeServices", href: "/services/home" },
-        { key: "footer.salonSpa", href: "/services/salon" },
-        { key: "footer.repairs", href: "/services/repairs" },
+        { label: t("footer.allServices") !== "footer.allServices" ? t("footer.allServices") : "All Services", href: "/services" },
+        { label: t("services.cleaning") !== "services.cleaning" ? t("services.cleaning") : "Cleaning", href: "/services/cleaning" },
+        { label: t("services.salon") !== "services.salon" ? t("services.salon") : "Salon at Home", href: "/services/salon" },
+        { label: t("services.acRepair") !== "services.acRepair" ? t("services.acRepair") : "AC Repair", href: "/services/ac-repair" },
       ],
     },
     {
-      titleKey: "footer.providersTitle",
+      title: t("footer.providersTitle") !== "footer.providersTitle" ? t("footer.providersTitle") : "For Providers",
       links: [
-        { key: "footer.registerPro", href: "/register/provider" },
-        { key: "footer.dashboard", href: "/provider/dashboard" },
+        { label: t("footer.registerPro") !== "footer.registerPro" ? t("footer.registerPro") : "Register as a Pro", href: "/register/provider" },
+        { label: t("footer.dashboard") !== "footer.dashboard" ? t("footer.dashboard") : "Provider Dashboard", href: "/provider/dashboard" },
       ],
     },
     {
-      titleKey: "footer.support",
+      title: t("footer.support") !== "footer.support" ? t("footer.support") : "Support",
       links: [
-        { key: "footer.helpCenter", href: "/help" },
-        { key: "footer.privacy", href: "/privacy" },
-        { key: "footer.terms", href: "/terms" },
-        { key: "footer.cancellation", href: "/cancellation" },
+        { label: t("footer.helpCenter") !== "footer.helpCenter" ? t("footer.helpCenter") : "Help Center", href: "/help" },
+        { label: t("footer.privacy") !== "footer.privacy" ? t("footer.privacy") : "Privacy Policy", href: "/privacy" },
+        { label: t("footer.terms") !== "footer.terms" ? t("footer.terms") : "Terms of Service", href: "/terms" },
+        { label: t("footer.cancellation") !== "footer.cancellation" ? t("footer.cancellation") : "Cancellation Policy", href: "/cancellation" },
       ],
     },
   ];
@@ -63,14 +63,14 @@ export default function Footer() {
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 py-16">
           {/* Brand column — spans 2 */}
           <div className="col-span-2">
-            <div className="flex items-center gap-2.5 mb-4">
-              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-primary/70">
-                <span className="text-sm font-bold text-white">C</span>
+            <Link href="/" className="flex items-center gap-2.5 mb-4 group">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl overflow-hidden shadow-md group-hover:scale-105 transition-transform duration-200">
+                <img src="/belconnect.png" alt="BelConnect" className="h-full w-full object-contain p-1 rounded-lg" />
               </div>
               <span className="font-heading text-lg font-bold text-foreground">{SITE_NAME}</span>
-            </div>
+            </Link>
             <p className="text-sm text-muted-foreground leading-relaxed mb-6 max-w-sm">
-              {t("footer.tagline")}
+              Connecting Belagavi with trusted local professionals for all your home and business needs.
             </p>
 
             {/* Social links */}
@@ -90,15 +90,15 @@ export default function Footer() {
 
           {/* Link columns */}
           {columns.map((col) => (
-            <div key={col.titleKey}>
+            <div key={col.title}>
               <h4 className="text-xs font-semibold uppercase tracking-[0.15em] text-foreground mb-4">
-                {t(col.titleKey)}
+                {col.title}
               </h4>
               <ul className="space-y-2.5">
                 {col.links.map((link) => (
-                  <li key={link.key}>
+                  <li key={link.label}>
                     <Link href={link.href} className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                      {t(link.key)}
+                      {link.label}
                     </Link>
                   </li>
                 ))}
@@ -110,36 +110,22 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="border-t border-border py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex flex-col sm:flex-row items-center gap-2 text-xs text-muted-foreground">
-            <span>© {new Date().getFullYear()} {SITE_NAME}. {t("footer.copyright")}</span>
+            <span>© {new Date().getFullYear()} {SITE_NAME}. All rights reserved.</span>
             <span className="hidden sm:inline">·</span>
             <span className="flex items-center gap-1">
               <MapPin className="h-3 w-3" />
-              {t("footer.madeIn")}
+              Proudly made in Belagavi
             </span>
           </div>
 
           <div className="flex items-center gap-3">
-            {/* Language selector */}
-            <div className="flex items-center gap-1">
-              <Globe className="h-3.5 w-3.5 text-muted-foreground" />
-              <select
-                value={locale}
-                onChange={(e) => setLocale(e.target.value as "en" | "hi" | "kn" | "mr")}
-                className="bg-transparent text-xs text-muted-foreground border-none outline-none cursor-pointer"
-              >
-                {LOCALES.map((l) => (
-                  <option key={l.code} value={l.code}>{l.nativeLabel}</option>
-                ))}
-              </select>
-            </div>
-
             {/* Theme toggle */}
             {mounted && (
               <div className="flex items-center rounded-lg border border-border overflow-hidden">
                 {[
-                  { val: "light", Icon: Sun },
-                  { val: "dark", Icon: Moon },
-                  { val: "system", Icon: Monitor },
+                  { val: "light" as const, Icon: Sun },
+                  { val: "dark" as const, Icon: Moon },
+                  { val: "system" as const, Icon: Monitor },
                 ].map(({ val, Icon }) => (
                   <button
                     key={val}

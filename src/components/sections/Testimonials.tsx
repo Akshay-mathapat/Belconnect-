@@ -2,12 +2,14 @@
 
 import { motion } from "framer-motion";
 import { Star } from "lucide-react";
-import { useTranslation } from "@/lib/i18n";
 import { TESTIMONIALS } from "@/constants/site";
 
 function TestimonialCard({ testimonial }: { testimonial: typeof TESTIMONIALS[number] }) {
   return (
-    <div className="flex-shrink-0 w-[320px] sm:w-[360px] rounded-2xl border border-border bg-card p-6 transition-all hover:shadow-lg hover:border-primary/20">
+    <div 
+      tabIndex={0}
+      className="flex-shrink-0 w-[320px] sm:w-[360px] rounded-2xl border border-border bg-card p-6 transition-all hover:shadow-lg hover:border-primary/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+    >
       {/* Rating */}
       <div className="flex items-center gap-0.5 mb-4">
         {Array.from({ length: 5 }).map((_, i) => (
@@ -38,7 +40,6 @@ function TestimonialCard({ testimonial }: { testimonial: typeof TESTIMONIALS[num
 }
 
 export function Testimonials() {
-  const { t } = useTranslation();
   const doubled = [...TESTIMONIALS, ...TESTIMONIALS];
 
   return (
@@ -52,20 +53,20 @@ export function Testimonials() {
           className="text-center"
         >
           <span className="inline-block text-xs font-semibold uppercase tracking-[0.2em] text-primary mb-3">
-            {t("testimonials.label")}
+            Real Stories
           </span>
           <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground">
-            {t("testimonials.title")}
+            Trusted by the community
           </h2>
           <p className="mt-4 text-muted-foreground max-w-lg mx-auto text-lg">
-            {t("testimonials.subtitle")}
+            See what people are saying about their experience with CityConnect.
           </p>
         </motion.div>
       </div>
 
       {/* Auto-scrolling carousel */}
-      <div className="relative">
-        <div className="flex gap-5 animate-marquee">
+      <div className="relative group">
+        <div className="flex gap-5 animate-marquee w-max">
           {doubled.map((testimonial, i) => (
             <TestimonialCard key={`${testimonial.name}-${i}`} testimonial={testimonial} />
           ))}

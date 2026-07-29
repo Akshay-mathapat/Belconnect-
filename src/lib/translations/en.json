@@ -5,16 +5,50 @@
     "providers": "Providers",
     "about": "About",
     "contact": "Contact",
-    "login": "Login",
+    "login": "Log in",
     "getStarted": "Get Started",
-    "search": "Search for services..."
+    "search": "Search for services...",
+    "searchButton": "Search",
+    "allCategories": "ALL CATEGORIES",
+    "browseAllCategories": "Browse All Categories",
+    "findPerfectService": "Find the perfect service for your needs",
+    "viewAll": "View all",
+    "bookNow": "Book Now"
   },
   "hero": {
     "badge": "Trusted by 10,000+ customers in Belagavi",
     "title": "Trusted Home Services, On Demand.",
     "subtitle": "Book verified professionals for any home service in Belagavi. Fast, reliable, and affordable.",
     "bookService": "Book a Service",
-    "becomeProvider": "Become a Provider"
+    "becomeProvider": "Become a Provider",
+    "features": {
+      "fastResponse": "Fast Response",
+      "verifiedPros": "Verified Pros",
+      "securePayments": "Secure Payments",
+      "support": "24/7 Support"
+    },
+    "liveStatus": {
+      "badge": "Live status",
+      "title": "In-progress bookings",
+      "activeCount": "42 active",
+      "onTheWay": "On the way",
+      "inProgress": "In progress",
+      "confirmed": "Confirmed",
+      "scheduled": "Scheduled",
+      "completed": "Completed",
+      "done": "Done"
+    }
+  },
+  "categories": {
+    "home": "Home",
+    "education": "Education",
+    "it": "IT & Software",
+    "cars": "Cars",
+    "mobiles": "Mobiles",
+    "jobs": "Jobs",
+    "furniture": "Furniture",
+    "fashion": "Fashion",
+    "pets": "Pets"
   },
   "trust": {
     "bookings": "Bookings",
@@ -35,7 +69,8 @@
     "salon": "Salon at Home",
     "carpentry": "Carpentry",
     "from": "From",
-    "arrival": "arrival"
+    "arrival": "arrival",
+    "reviewsCount": "{count} reviews"
   },
   "howItWorks": {
     "label": "How It Works",

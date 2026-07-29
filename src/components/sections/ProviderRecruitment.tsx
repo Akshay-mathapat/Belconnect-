@@ -2,18 +2,15 @@
 
 import { motion } from "framer-motion";
 import { ArrowRight, Clock, Wallet, Users, Rocket } from "lucide-react";
-import { useTranslation } from "@/lib/i18n";
 
 const perks = [
-  { icon: Clock, titleKey: "provider.flexWork", descKey: "provider.flexWorkDesc" },
-  { icon: Wallet, titleKey: "provider.payouts", descKey: "provider.payoutsDesc" },
-  { icon: Users, titleKey: "provider.customers", descKey: "provider.customersDesc" },
-  { icon: Rocket, titleKey: "provider.onboarding", descKey: "provider.onboardingDesc" },
+  { icon: Clock, title: "Flexible Working Hours", desc: "Choose your own schedule. Work when you want, where you want." },
+  { icon: Wallet, title: "Reliable Payouts", desc: "Get paid securely and on time, every time you complete a job." },
+  { icon: Users, title: "Consistent Customers", desc: "We bring the customers to you, so you can focus on what you do best." },
+  { icon: Rocket, title: "Easy Onboarding", desc: "Sign up, verify your skills, and start earning in a matter of days." },
 ];
 
 export function ProviderRecruitment() {
-  const { t } = useTranslation();
-
   return (
     <section id="providers" className="py-20 sm:py-28 relative overflow-hidden">
       {/* Background accent */}
@@ -30,13 +27,13 @@ export function ProviderRecruitment() {
               viewport={{ once: true }}
             >
               <span className="inline-block text-xs font-semibold uppercase tracking-[0.2em] text-primary mb-3">
-                {t("provider.label")}
+                Join our network
               </span>
               <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground mb-4">
-                {t("provider.title")}
+                Grow your business with CityConnect
               </h2>
               <p className="text-lg text-muted-foreground leading-relaxed mb-8 max-w-md">
-                {t("provider.subtitle")}
+                Are you a skilled professional? Partner with us to reach more customers, earn consistently, and manage your bookings effortlessly.
               </p>
             </motion.div>
 
@@ -50,7 +47,7 @@ export function ProviderRecruitment() {
               href="/register/provider"
               className="inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-3.5 text-sm font-semibold text-primary-foreground shadow-xl shadow-primary/25 hover:shadow-primary/40 transition-shadow"
             >
-              {t("provider.cta")}
+              Become a Provider
               <ArrowRight className="h-4 w-4" />
             </motion.a>
           </div>
@@ -59,7 +56,7 @@ export function ProviderRecruitment() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {perks.map((perk, i) => (
               <motion.div
-                key={perk.titleKey}
+                key={perk.title}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: i * 0.1 }}
@@ -70,10 +67,10 @@ export function ProviderRecruitment() {
                   <perk.icon className="h-5 w-5 text-primary" />
                 </div>
                 <h3 className="font-semibold text-foreground text-sm mb-1">
-                  {t(perk.titleKey)}
+                  {perk.title}
                 </h3>
                 <p className="text-xs text-muted-foreground leading-relaxed">
-                  {t(perk.descKey)}
+                  {perk.desc}
                 </p>
               </motion.div>
             ))}

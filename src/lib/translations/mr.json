@@ -2,7 +2,11 @@
   "nav": {
     "home": "मुखपृष्ठ", "services": "सेवा", "providers": "सेवा प्रदाता",
     "about": "आमच्याबद्दल", "contact": "संपर्क", "login": "लॉगिन",
-    "getStarted": "सुरू करा", "search": "सेवा शोधा..."
+    "getStarted": "सुरू करा", "search": "सेवा शोधा...",
+    "searchButton": "शोधा", "allCategories": "सर्व श्रेण्या",
+    "browseAllCategories": "सर्व श्रेण्या ब्राउझ करा",
+    "findPerfectService": "तुमच्या गरजांसाठी योग्य सेवा शोधा",
+    "viewAll": "सर्व पहा"
   },
   "hero": {
     "badge": "बेळगावीत 10,000+ ग्राहकांचा विश्वास",

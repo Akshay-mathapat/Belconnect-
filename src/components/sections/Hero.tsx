@@ -1,198 +1,210 @@
 "use client";
 
+import { useState, useRef, useEffect } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, Sparkles, Star, Users, Calendar, TrendingUp } from "lucide-react";
+import { 
+  MapPin, 
+  Search, 
+  ChevronDown, 
+  Zap, 
+  Droplets, 
+  Sparkles, 
+  Bug, 
+  Wind, 
+  PaintBucket, 
+  Scissors, 
+  Hammer, 
+  GraduationCap, 
+  Monitor, 
+  PawPrint,
+  ArrowRight
+} from "lucide-react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { SERVICE_CATEGORIES, BELAGAVI_AREAS } from "@/constants/site";
 import { useTranslation } from "@/lib/i18n";
 
-/* Floating dashboard card component */
-function DashCard({ children, className, delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, delay: 0.4 + delay }}
-      className={`rounded-2xl border border-border bg-card/80 backdrop-blur-sm p-4 shadow-lg ${className || ""}`}
-    >
-      {children}
-    </motion.div>
-  );
-}
+const iconMap: Record<string, any> = {
+  Zap, Droplets, Sparkles, Bug, Wind, PaintBucket, Scissors, Hammer, GraduationCap, Monitor, PawPrint
+};
 
 export function Hero() {
   const { t } = useTranslation();
+  const [selectedArea, setSelectedArea] = useState<string>("Belagavi (All Areas)");
+  const [searchQuery, setSearchQuery] = useState<string>("");
+  const [areaDropdownOpen, setAreaDropdownOpen] = useState<boolean>(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+  const router = useRouter();
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setAreaDropdownOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (searchQuery.trim()) {
+      router.push(`/services?q=${encodeURIComponent(searchQuery)}`);
+    } else {
+      router.push("/services");
+    }
+  };
 
   return (
-    <section className="relative overflow-hidden">
-      {/* Background effects */}
-      <div className="absolute inset-0 gradient-mesh" />
-      <div className="absolute inset-0 grid-dots opacity-30 dark:opacity-10" />
+    <section className="relative overflow-hidden bg-background py-10 lg:py-16 border-b border-border/60">
+      {/* Background radial gradient overlay */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,_rgba(37,99,235,0.06),_transparent_50%)] pointer-events-none" />
 
-      {/* Animated glow orbs */}
-      <div className="absolute top-20 left-[10%] w-72 h-72 rounded-full bg-primary/20 blur-[100px] animate-pulse-soft" />
-      <div className="absolute bottom-20 right-[10%] w-64 h-64 rounded-full bg-accent/15 blur-[100px] animate-pulse-soft" style={{ animationDelay: "1.5s" }} />
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        
+        {/* Headline — Direct user action prompt like OLX */}
+        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
+          <motion.h1
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4 }}
+            className="text-3xl sm:text-4xl lg:text-5xl font-heading font-extrabold tracking-tight text-foreground"
+          >
+            {t("hero.title")}
+          </motion.h1>
+          <motion.p
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, delay: 0.1 }}
+            className="mt-3 text-base sm:text-lg text-muted-foreground"
+          >
+            {t("hero.subtitle")}
+          </motion.p>
+        </div>
 
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-28">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          {/* Left: Content */}
-          <div className="max-w-xl">
-            {/* Badge */}
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 mb-6"
-            >
-              <Sparkles className="h-3.5 w-3.5 text-primary" />
-              <span className="text-xs font-semibold text-primary">{t("hero.badge")}</span>
-            </motion.div>
-
-            {/* Headline */}
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-foreground leading-[1.1] mb-6"
-            >
-              {t("hero.title")}
-            </motion.h1>
-
-            {/* Subtitle */}
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="text-lg text-muted-foreground leading-relaxed mb-8 max-w-md"
-            >
-              {t("hero.subtitle")}
-            </motion.p>
-
-            {/* CTAs */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-              className="flex flex-wrap gap-4"
-            >
-              <motion.a
-                whileHover={{ scale: 1.03 }}
-                whileTap={{ scale: 0.97 }}
-                href="#services"
-                className="inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-3.5 text-sm font-semibold text-primary-foreground shadow-xl shadow-primary/25 hover:shadow-primary/40 transition-shadow"
+        {/* OLX-Style Search & Location Control Box */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, delay: 0.2 }}
+          className="max-w-4xl mx-auto mb-12 sm:mb-16"
+        >
+          <form 
+            onSubmit={handleSearch}
+            className="flex flex-col sm:flex-row items-stretch gap-2 p-2 rounded-2xl sm:rounded-full bg-card border-2 border-primary/20 shadow-xl shadow-primary/5 hover:border-primary/40 transition-all"
+          >
+            {/* Location Filter Dropdown (OLX Style) */}
+            <div ref={dropdownRef} className="relative min-w-[200px] flex-shrink-0">
+              <button
+                type="button"
+                onClick={() => setAreaDropdownOpen(!areaDropdownOpen)}
+                className="w-full flex items-center justify-between gap-2.5 px-4 py-3 text-left text-sm font-semibold text-foreground bg-muted/50 sm:bg-transparent rounded-xl sm:rounded-full hover:bg-muted/80 transition-colors"
               >
-                {t("hero.bookService")}
-                <ArrowRight className="h-4 w-4" />
-              </motion.a>
-              <motion.a
-                whileHover={{ scale: 1.03 }}
-                whileTap={{ scale: 0.97 }}
-                href="#providers"
-                className="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-6 py-3.5 text-sm font-semibold text-foreground shadow-sm hover:shadow-md hover:border-primary/30 transition-all"
-              >
-                {t("hero.becomeProvider")}
-              </motion.a>
-            </motion.div>
+                <div className="flex items-center gap-2 truncate">
+                  <MapPin className="h-4 w-4 text-primary flex-shrink-0" />
+                  <span className="truncate">{selectedArea}</span>
+                </div>
+                <ChevronDown className={`h-4 w-4 text-muted-foreground transition-transform ${areaDropdownOpen ? "rotate-180" : ""}`} />
+              </button>
+
+              {/* Area Dropdown Menu */}
+              {areaDropdownOpen && (
+                <div className="absolute top-[calc(100%+0.5rem)] left-0 w-64 rounded-2xl border border-border bg-card p-2 shadow-2xl z-50">
+                  <p className="px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-muted-foreground">Select Location</p>
+                  <button
+                    type="button"
+                    onClick={() => { setSelectedArea("Belagavi (All Areas)"); setAreaDropdownOpen(false); }}
+                    className={`w-full text-left px-3 py-2 rounded-xl text-sm font-medium transition-colors ${
+                      selectedArea === "Belagavi (All Areas)" ? "bg-primary/10 text-primary font-semibold" : "text-foreground hover:bg-muted"
+                    }`}
+                  >
+                    Belagavi (All Areas)
+                  </button>
+                  {BELAGAVI_AREAS.map((area) => (
+                    <button
+                      key={area.name}
+                      type="button"
+                      onClick={() => { setSelectedArea(area.name); setAreaDropdownOpen(false); }}
+                      className={`w-full text-left px-3 py-2 rounded-xl text-sm font-medium transition-colors ${
+                        selectedArea === area.name ? "bg-primary/10 text-primary font-semibold" : "text-foreground hover:bg-muted"
+                      }`}
+                    >
+                      {area.name}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* Divider */}
+            <div className="hidden sm:block w-px bg-border my-2" />
+
+            {/* Main Hero Input */}
+            <div className="relative flex-1 flex items-center">
+              <Search className="absolute left-3.5 h-4 w-4 text-muted-foreground" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search for Painter, Electrician, Plumber, Tutor..."
+                className="w-full bg-transparent pl-10 pr-4 py-3 text-sm text-foreground placeholder-muted-foreground/70 focus:outline-none"
+              />
+            </div>
+
+            {/* Submit Button */}
+            <button
+              type="submit"
+              className="flex items-center justify-center gap-2 rounded-xl sm:rounded-full bg-primary px-8 py-3 text-sm font-bold text-primary-foreground shadow-md hover:bg-primary/90 transition-all flex-shrink-0"
+            >
+              <Search className="h-4 w-4" />
+              <span>{t("nav.searchButton")}</span>
+            </button>
+          </form>
+        </motion.div>
+
+        {/* OLX-Style Category Tiles Grid — Immediate visual orientation */}
+        <div>
+          <div className="flex items-center justify-between mb-6">
+            <h2 className="text-xl font-heading font-bold text-foreground">Browse Popular Categories</h2>
+            <Link 
+              href="/services" 
+              className="text-sm font-semibold text-primary hover:underline flex items-center gap-1"
+            >
+              See all categories <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
 
-          {/* Right: Interactive Dashboard Illustration */}
-          <div className="hidden lg:block relative">
-            <div className="relative w-full aspect-square max-w-lg mx-auto">
-              {/* Main dashboard card */}
-              <DashCard className="absolute top-4 left-4 right-12 z-10" delay={0}>
-                <div className="flex items-center justify-between mb-3">
-                  <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Live Bookings</span>
-                  <span className="flex items-center gap-1 text-xs font-bold text-accent">
-                    <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
-                    Live
-                  </span>
-                </div>
-                <div className="space-y-2.5">
-                  {[
-                    { service: "AC Repair", customer: "Priya S.", time: "2 min ago", status: "Confirmed" },
-                    { service: "Plumbing", customer: "Rahul K.", time: "5 min ago", status: "In Progress" },
-                    { service: "Cleaning", customer: "Anita D.", time: "8 min ago", status: "Completed" },
-                  ].map((booking, i) => (
-                    <motion.div
-                      key={booking.service}
-                      initial={{ opacity: 0, x: -10 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: 0.8 + i * 0.15 }}
-                      className="flex items-center justify-between rounded-lg bg-muted/50 px-3 py-2"
-                    >
-                      <div>
-                        <p className="text-xs font-semibold text-foreground">{booking.service}</p>
-                        <p className="text-[10px] text-muted-foreground">{booking.customer} · {booking.time}</p>
-                      </div>
-                      <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${
-                        booking.status === "Confirmed" ? "bg-primary/10 text-primary" :
-                        booking.status === "In Progress" ? "bg-amber-500/10 text-amber-600 dark:text-amber-400" :
-                        "bg-accent/10 text-accent"
-                      }`}>
-                        {booking.status}
-                      </span>
-                    </motion.div>
-                  ))}
-                </div>
-              </DashCard>
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 sm:gap-4">
+            {SERVICE_CATEGORIES.slice(0, 12).map((category, index) => {
+              const IconComponent = iconMap[category.icon] || Sparkles;
 
-              {/* Floating stats cards */}
-              <DashCard className="absolute bottom-24 left-0 w-40 z-20 animate-float" delay={0.2}>
-                <div className="flex items-center gap-2.5">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/10">
-                    <Star className="h-4 w-4 text-primary" />
-                  </div>
-                  <div>
-                    <p className="text-lg font-bold text-foreground leading-none">4.8</p>
-                    <p className="text-[10px] text-muted-foreground">Avg Rating</p>
-                  </div>
-                </div>
-              </DashCard>
-
-              <DashCard className="absolute bottom-8 right-4 w-44 z-20 animate-float" delay={0.4} >
-                <div className="flex items-center gap-2.5">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-accent/10">
-                    <Users className="h-4 w-4 text-accent" />
-                  </div>
-                  <div>
-                    <p className="text-lg font-bold text-foreground leading-none">500+</p>
-                    <p className="text-[10px] text-muted-foreground">Active Pros</p>
-                  </div>
-                </div>
-              </DashCard>
-
-              <DashCard className="absolute top-4 right-0 w-36 z-20 animate-float" delay={0.3}>
-                <div className="flex items-center gap-2.5">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-500/10">
-                    <Calendar className="h-4 w-4 text-amber-500" />
-                  </div>
-                  <div>
-                    <p className="text-lg font-bold text-foreground leading-none">127</p>
-                    <p className="text-[10px] text-muted-foreground">Today</p>
-                  </div>
-                </div>
-              </DashCard>
-
-              {/* Growth chart card */}
-              <DashCard className="absolute bottom-28 right-0 w-48 z-10" delay={0.5}>
-                <div className="flex items-center justify-between mb-2">
-                  <span className="text-[10px] font-semibold text-muted-foreground">Growth</span>
-                  <TrendingUp className="h-3 w-3 text-accent" />
-                </div>
-                <div className="flex items-end gap-1 h-12">
-                  {[30, 45, 35, 55, 40, 65, 50, 70, 60, 80, 75, 90].map((h, i) => (
-                    <motion.div
-                      key={i}
-                      initial={{ height: 0 }}
-                      animate={{ height: `${h}%` }}
-                      transition={{ delay: 1.2 + i * 0.05, duration: 0.4 }}
-                      className="flex-1 rounded-sm bg-primary/20"
-                      style={{ minHeight: 2 }}
-                    />
-                  ))}
-                </div>
-              </DashCard>
-            </div>
+              return (
+                <motion.div
+                  key={category.id}
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.3, delay: index * 0.03 }}
+                >
+                  <Link
+                    href={`/services/${category.id}`}
+                    className="group flex flex-col items-center justify-center p-4 rounded-2xl border border-border bg-card hover:border-primary hover:shadow-lg hover:shadow-primary/5 transition-all duration-200 text-center h-full"
+                  >
+                    <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${category.gradient} flex items-center justify-center mb-3 group-hover:scale-110 transition-transform`}>
+                      <IconComponent className={`h-6 w-6 ${category.iconColor}`} />
+                    </div>
+                    <span className="text-xs sm:text-sm font-bold text-foreground group-hover:text-primary transition-colors line-clamp-1">
+                      {category.name}
+                    </span>
+                    <span className="text-[11px] text-muted-foreground mt-0.5 font-medium">
+                      Find Experts
+                    </span>
+                  </Link>
+                </motion.div>
+              );
+            })}
           </div>
         </div>
+
       </div>
     </section>
   );

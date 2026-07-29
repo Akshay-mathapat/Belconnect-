@@ -4,14 +4,14 @@ import { motion } from "framer-motion";
 import { Search, CalendarCheck, CheckCircle2 } from "lucide-react";
 import { useTranslation } from "@/lib/i18n";
 
-const steps = [
-  { num: "01", icon: Search, i18nTitle: "howItWorks.step1Title", i18nDesc: "howItWorks.step1Desc", color: "from-primary/20 to-primary/5", iconColor: "text-primary" },
-  { num: "02", icon: CalendarCheck, i18nTitle: "howItWorks.step2Title", i18nDesc: "howItWorks.step2Desc", color: "from-amber-500/20 to-amber-500/5", iconColor: "text-amber-500" },
-  { num: "03", icon: CheckCircle2, i18nTitle: "howItWorks.step3Title", i18nDesc: "howItWorks.step3Desc", color: "from-accent/20 to-accent/5", iconColor: "text-accent" },
-];
-
 export function HowItWorks() {
   const { t } = useTranslation();
+
+  const steps = [
+    { num: "01", icon: Search, titleKey: "howItWorks.step1Title", descKey: "howItWorks.step1Desc", fallbackTitle: "Choose a Service", fallbackDesc: "Browse categories and select the exact service you need for your home.", color: "from-primary/20 to-primary/5", iconColor: "text-primary" },
+    { num: "02", icon: CalendarCheck, titleKey: "howItWorks.step2Title", descKey: "howItWorks.step2Desc", fallbackTitle: "Pick a Date", fallbackDesc: "Select a convenient date that works best for your schedule.", color: "from-amber-500/20 to-amber-500/5", iconColor: "text-amber-500" },
+    { num: "03", icon: CheckCircle2, titleKey: "howItWorks.step3Title", descKey: "howItWorks.step3Desc", fallbackTitle: "Get it Done", fallbackDesc: "Our verified professional arrives on time and completes the job perfectly.", color: "from-accent/20 to-accent/5", iconColor: "text-accent" },
+  ];
 
   return (
     <section className="py-20 sm:py-28 bg-muted/30 dark:bg-muted/10">
@@ -62,10 +62,10 @@ export function HowItWorks() {
                 </div>
 
                 <h3 className="font-heading text-lg font-bold text-foreground mb-2">
-                  {t(step.i18nTitle)}
+                  {t(step.titleKey) !== step.titleKey ? t(step.titleKey) : step.fallbackTitle}
                 </h3>
                 <p className="text-sm text-muted-foreground leading-relaxed max-w-xs mx-auto">
-                  {t(step.i18nDesc)}
+                  {t(step.descKey) !== step.descKey ? t(step.descKey) : step.fallbackDesc}
                 </p>
               </motion.div>
             ))}
